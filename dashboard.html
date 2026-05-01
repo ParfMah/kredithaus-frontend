@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Mein Dashboard: Verwalten Sie Ihre Kreditanträge.">
+  <title>Mein Dashboard – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body class="dashboard-body">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+  </div>
+
+  <!-- Layout dashboard : sidebar + contenu -->
+  <div class="dash-layout">
+
+    <!-- ─── Sidebar ───────────────────────────────────────────────────────── -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar__header">
+        <a href="index.html" class="dash-sidebar__logo">
+          <div class="navbar__logo-icon">K</div>
+          <span>Kredit<strong style="color:var(--color-accent)">Haus</strong></span>
+        </a>
+        <button class="dash-sidebar__close" id="sidebarClose" aria-label="Menü schließen">✕</button>
+      </div>
+
+      <!-- Profil utilisateur -->
+      <div class="dash-sidebar__user">
+        <div class="dash-sidebar__avatar" id="dashAvatar">MK</div>
+        <div>
+          <div class="dash-sidebar__name" id="dashUserName">Max Mustermann</div>
+          <div class="dash-sidebar__email" id="dashUserEmail">max@beispiel.de</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="dash-nav">
+        <a href="#overview"   class="dash-nav__link active" data-section="overview">
+          <span class="dash-nav__icon">📊</span> Übersicht
+        </a>
+        <a href="#loans"      class="dash-nav__link" data-section="loans">
+          <span class="dash-nav__icon">📋</span> Meine Anträge
+          <span class="dash-nav__badge" id="loansCount">0</span>
+        </a>
+        <a href="#documents"  class="dash-nav__link" data-section="documents">
+          <span class="dash-nav__icon">📁</span> Dokumente
+        </a>
+        <a href="#profile"    class="dash-nav__link" data-section="profile">
+          <span class="dash-nav__icon">👤</span> Mein Profil
+        </a>
+        <a href="#security"   class="dash-nav__link" data-section="security">
+          <span class="dash-nav__icon">🔒</span> Sicherheit
+        </a>
+      </nav>
+
+      <div class="dash-sidebar__actions">
+        <a href="application.html" class="btn btn--primary btn--sm" style="width:100%;justify-content:center;margin-bottom:.5rem">
+          + Neuer Antrag
+        </a>
+        <button class="btn btn--ghost btn--sm" data-action="logout" style="width:100%;justify-content:center">
+          Abmelden
+        </button>
+      </div>
+    </aside>
+
+    <!-- ─── Contenu principal ────────────────────────────────────────────── -->
+    <main class="dash-main" id="main-content">
+
+      <!-- Header mobile -->
+      <div class="dash-topbar">
+        <button class="dash-topbar__menu" id="sidebarToggle" aria-label="Menü">☰</button>
+        <div class="dash-topbar__title" id="sectionTitle">Übersicht</div>
+        <div class="dash-topbar__user">
+          <span id="dashTopName"></span>
+        </div>
+      </div>
+
+      <!-- ─── Section : Übersicht ─────────────────────────────────────────── -->
+      <section class="dash-section" id="sectionOverview">
+        <div class="dash-section__header">
+          <h1>Willkommen zurück, <span id="welcomeName"></span>!</h1>
+          <p>Hier finden Sie eine Übersicht Ihrer Kreditanträge und Dokumente.</p>
+        </div>
+
+        <!-- Cards statistiques -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-card__icon">📋</div>
+            <div class="dash-stat-card__num" id="statTotal">—</div>
+            <div class="dash-stat-card__label">Anträge gesamt</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-card__icon">⏳</div>
+            <div class="dash-stat-card__num" id="statPending">—</div>
+            <div class="dash-stat-card__label">In Bearbeitung</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-card__icon">✅</div>
+            <div class="dash-stat-card__num" id="statAccepted">—</div>
+            <div class="dash-stat-card__label">Genehmigt</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-card__icon">📁</div>
+            <div class="dash-stat-card__num" id="statDocs">—</div>
+            <div class="dash-stat-card__label">Dokumente</div>
+          </div>
+        </div>
+
+        <!-- Derniers anträge -->
+        <div class="dash-card">
+          <div class="dash-card__header">
+            <h2>Aktuelle Anträge</h2>
+            <button class="btn btn--secondary btn--sm" data-section="loans" id="seeAllLoans">Alle anzeigen</button>
+          </div>
+          <div id="recentLoansTable">
+            <div class="dash-empty" id="noRecentLoans" style="display:none">
+              <div class="dash-empty__icon">📋</div>
+              <p>Noch keine Anträge vorhanden.</p>
+              <a href="application.html" class="btn btn--primary">Jetzt beantragen</a>
+            </div>
+            <div class="dash-table-wrap"><table class="dash-table" id="recentTable">
+              <thead><tr>
+                <th>Dossiernummer</th>
+                <th>Kreditart</th>
+                <th>Betrag</th>
+                <th>Status</th>
+                <th>Datum</th>
+                <th>Aktion</th>
+              </tr></thead>
+              <tbody id="recentTableBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <!-- Notification d'action requise -->
+        <div id="actionRequired" style="display:none" class="dash-alert-box"></div>
+      </section>
+
+      <!-- ─── Section : Mes demandes ──────────────────────────────────────── -->
+      <section class="dash-section" id="sectionLoans" style="display:none">
+        <div class="dash-section__header">
+          <h1>Meine Kreditanträge</h1>
+          <a href="application.html" class="btn btn--primary">+ Neuer Antrag</a>
+        </div>
+        <div class="dash-card">
+          <div id="loansTableWrap">
+            <div class="dash-table-wrap"><table class="dash-table">
+              <thead><tr>
+                <th>Dossiernummer</th>
+                <th>Kreditart</th>
+                <th>Betrag</th>
+                <th>Laufzeit</th>
+                <th>Monatsrate</th>
+                <th>Status</th>
+                <th>Datum</th>
+                <th>Details</th>
+              </tr></thead>
+              <tbody id="allLoansTableBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <!-- Modal détail demande -->
+        <div class="modal-overlay" id="loanDetailModal">
+          <div class="modal" id="loanDetailContent"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : Documents ────────────────────────────────────────── -->
+      <section class="dash-section" id="sectionDocuments" style="display:none">
+        <div class="dash-section__header">
+          <h1>Meine Dokumente</h1>
+        </div>
+
+        <!-- Sélection de la demande -->
+        <div class="dash-card" style="margin-bottom:1.5rem">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Antrag auswählen</label>
+            <select id="docApplicationSelect" class="form-control form-select">
+              <option value="">Antrag wählen...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Zone d'upload (conditionnelle) -->
+        <div id="docUploadArea" style="display:none">
+          <div class="dash-card">
+            <h3>Dokumente hochladen</h3>
+            <div class="doc-upload-notice" id="docNotice"></div>
+
+            <!-- Zone d'upload par type -->
+            <div class="doc-types-grid">
+              <div class="doc-type-item">
+                <div class="doc-type-item__icon">🪪</div>
+                <div class="doc-type-item__label">Personalausweis / Reisepass</div>
+                <label class="doc-upload-btn">
+                  <input type="file" class="doc-file-input" data-type="identity" accept=".jpg,.jpeg,.png,.pdf">
+                  Datei auswählen
+                </label>
+                <div class="doc-type-item__status" id="docStatusIdentity"></div>
+              </div>
+              <div class="doc-type-item">
+                <div class="doc-type-item__icon">📄</div>
+                <div class="doc-type-item__label">Steuerbescheid</div>
+                <label class="doc-upload-btn">
+                  <input type="file" class="doc-file-input" data-type="tax_notice" accept=".jpg,.jpeg,.png,.pdf">
+                  Datei auswählen
+                </label>
+                <div class="doc-type-item__status" id="docStatusTax"></div>
+              </div>
+              <div class="doc-type-item">
+                <div class="doc-type-item__icon">💰</div>
+                <div class="doc-type-item__label">Gehaltsabrechnungen (3×)<br><small>oder Bilanzen (2×)</small></div>
+                <label class="doc-upload-btn">
+                  <input type="file" class="doc-file-input" data-type="payslip" accept=".jpg,.jpeg,.png,.pdf" multiple>
+                  Dateien auswählen
+                </label>
+                <div class="doc-type-item__status" id="docStatusPayslip"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--lg" id="uploadDocsBtn" style="margin-top:1.5rem">
+              Dokumente einreichen
+            </button>
+          </div>
+        </div>
+
+        <!-- Restriction message -->
+        <div id="docRestricted" class="dash-card" style="text-align:center;display:none">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🔒</div>
+          <h3>Dokumente noch nicht freigegeben</h3>
+          <p style="color:var(--color-mid-gray);margin-top:.5rem">
+            Sie können Ihre Dokumente erst hochladen, nachdem Ihr Antrag von einem Administrator genehmigt wurde.
+          </p>
+        </div>
+
+        <!-- Liste des documents existants -->
+        <div class="dash-card" id="existingDocs" style="display:none">
+          <h3>Eingereichte Dokumente</h3>
+          <div id="docsList"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : Profil ────────────────────────────────────────────── -->
+      <section class="dash-section" id="sectionProfile" style="display:none">
+        <div class="dash-section__header"><h1>Mein Profil</h1></div>
+        <div class="dash-card">
+          <form id="profileForm" novalidate>
+            <div class="grid-2" style="gap:1rem">
+              <div class="form-group">
+                <label class="form-label">Vorname</label>
+                <input type="text" id="profileFirstName" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nachname</label>
+                <input type="text" id="profileLastName" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-Mail-Adresse</label>
+              <input type="email" id="profileEmail" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefonnummer</label>
+              <input type="tel" id="profilePhone" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Geburtsdatum</label>
+              <input type="date" id="profileDob" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Straße</label>
+              <input type="text" id="profileStreet" class="form-control">
+            </div>
+            <div class="grid-2" style="gap:1rem">
+              <div class="form-group">
+                <label class="form-label">PLZ</label>
+                <input type="text" id="profilePostal" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stadt</label>
+                <input type="text" id="profileCity" class="form-control">
+              </div>
+            </div>
+            <div id="profileAlert"></div>
+            <button type="submit" class="btn btn--primary">Profil speichern</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ─── Section : Sécurité ─────────────────────────────────────────── -->
+      <section class="dash-section" id="sectionSecurity" style="display:none">
+        <div class="dash-section__header"><h1>Sicherheit</h1></div>
+        <div class="dash-card">
+          <h2 style="margin-bottom:1.5rem">Passwort ändern</h2>
+          <form id="passwordForm" novalidate>
+            <div class="form-group">
+              <label class="form-label">Aktuelles Passwort</label>
+              <input type="password" id="currentPassword" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Neues Passwort</label>
+              <input type="password" id="newPassword" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Neues Passwort bestätigen</label>
+              <input type="password" id="confirmNewPassword" class="form-control" required>
+            </div>
+            <div id="passwordAlert"></div>
+            <button type="submit" class="btn btn--primary">Passwort aktualisieren</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</body>
+</html>

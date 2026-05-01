@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Alle Kreditlösungen: Privatkredit ab 6,9%, Immobilienkredit ab 3,8%, Autokredit, Hypothekenkredit, Kreditumschuldung.">
+  <title>Kreditlösungen – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+<div id="pageLoader" class="page-loader">
+  <div style="text-align:center">
+    <div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div>
+    <div class="loader"></div>
+  </div>
+</div>
+
+<nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">K</div>Kredit<span>Haus</span>
+    </a>
+    <ul class="navbar__menu" id="navMenu">
+      <li><a href="index.html"      class="navbar__link">Startseite</a></li>
+      <li><a href="services.html"   class="navbar__link">Kredite</a></li>
+      <li><a href="simulation.html" class="navbar__link">Rechner</a></li>
+      <li><a href="about.html"      class="navbar__link">Über uns</a></li>
+      <li><a href="contact.html"    class="navbar__link">Kontakt</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <a href="auth.html"        class="navbar__link" data-auth="guest">Anmelden</a>
+      <a href="application.html" class="navbar__cta"  data-auth="guest">Jetzt beantragen</a>
+      <a href="dashboard.html"   class="navbar__link" data-auth="logged"><span data-user-name="first"></span></a>
+      <a href="admin.html"       class="navbar__link" data-auth="admin">Admin</a>
+      <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+    </div>
+    <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- Hero page -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Startseite</a>
+        <span class="breadcrumb__sep" aria-hidden="true">›</span>
+        <span>Kreditlösungen</span>
+      </nav>
+      <div class="page-hero__content reveal">
+        <div class="section-badge">💼 Fünf Kreditprodukte</div>
+        <h1 class="page-hero__title">Alle <span class="text-gold">Kreditlösungen</span><br>auf einen Blick</h1>
+        <p class="page-hero__subtitle">Maßgeschneiderte Finanzierungen für jeden Bedarf — transparent, fair und mit schneller Entscheidung.</p>
+      </div>
+
+      <!-- Onglets de navigation -->
+      <nav class="services-tabs reveal delay-200" aria-label="Kreditarten Navigation">
+        <a href="#personal"    class="services-tab active">👤 Privatkredit</a>
+        <a href="#real-estate" class="services-tab">🏠 Immobilienkredit</a>
+        <a href="#auto"        class="services-tab">🚗 Autokredit</a>
+        <a href="#mortgage"    class="services-tab">🏗 Hypothekenkredit</a>
+        <a href="#debt"        class="services-tab">🔄 Kreditumschuldung</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Comparatif rapide -->
+  <section style="background:var(--color-off-white);padding:var(--space-10) 0;">
+    <div class="container">
+      <div class="reveal" style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:.875rem;min-width:700px;">
+          <thead>
+            <tr style="background:var(--color-primary);color:#fff;">
+              <th style="padding:.75rem 1rem;text-align:left;border-radius:12px 0 0 0;">Kreditart</th>
+              <th style="padding:.75rem 1rem;text-align:center;">Zinssatz ab</th>
+              <th style="padding:.75rem 1rem;text-align:center;">Betrag</th>
+              <th style="padding:.75rem 1rem;text-align:center;">Laufzeit</th>
+              <th style="padding:.75rem 1rem;text-align:center;border-radius:0 12px 0 0;">Entscheidung</th>
+            </tr>
+          </thead>
+          <tbody id="compareTable">
+            <tr style="background:#fff;border-bottom:1px solid #E8E4DC;">
+              <td style="padding:.75rem 1rem;font-weight:600;">👤 Privatkredit</td>
+              <td style="padding:.75rem 1rem;text-align:center;color:#A8872F;font-weight:700;">6,9% p.a.</td>
+              <td style="padding:.75rem 1rem;text-align:center;">500 € – 75.000 €</td>
+              <td style="padding:.75rem 1rem;text-align:center;">6 – 84 Monate</td>
+              <td style="padding:.75rem 1rem;text-align:center;"><span class="badge badge--success">24h</span></td>
+            </tr>
+            <tr style="background:var(--color-off-white);border-bottom:1px solid #E8E4DC;">
+              <td style="padding:.75rem 1rem;font-weight:600;">🏠 Immobilienkredit</td>
+              <td style="padding:.75rem 1rem;text-align:center;color:#A8872F;font-weight:700;">3,8% p.a.</td>
+              <td style="padding:.75rem 1rem;text-align:center;">50.000 € – 500.000 €</td>
+              <td style="padding:.75rem 1rem;text-align:center;">5 – 25 Jahre</td>
+              <td style="padding:.75rem 1rem;text-align:center;"><span class="badge badge--info">48h</span></td>
+            </tr>
+            <tr style="background:#fff;border-bottom:1px solid #E8E4DC;">
+              <td style="padding:.75rem 1rem;font-weight:600;">🚗 Autokredit</td>
+              <td style="padding:.75rem 1rem;text-align:center;color:#A8872F;font-weight:700;">4,9% p.a.</td>
+              <td style="padding:.75rem 1rem;text-align:center;">3.000 € – 150.000 €</td>
+              <td style="padding:.75rem 1rem;text-align:center;">12 – 96 Monate</td>
+              <td style="padding:.75rem 1rem;text-align:center;"><span class="badge badge--success">24h</span></td>
+            </tr>
+            <tr style="background:var(--color-off-white);border-bottom:1px solid #E8E4DC;">
+              <td style="padding:.75rem 1rem;font-weight:600;">🏗 Hypothekenkredit</td>
+              <td style="padding:.75rem 1rem;text-align:center;color:#A8872F;font-weight:700;">3,5% p.a.</td>
+              <td style="padding:.75rem 1rem;text-align:center;">100.000 € – 500.000 €</td>
+              <td style="padding:.75rem 1rem;text-align:center;">10 – 30 Jahre</td>
+              <td style="padding:.75rem 1rem;text-align:center;"><span class="badge badge--info">72h</span></td>
+            </tr>
+            <tr style="background:#fff;">
+              <td style="padding:.75rem 1rem;font-weight:600;border-radius:0 0 0 12px;">🔄 Kreditumschuldung</td>
+              <td style="padding:.75rem 1rem;text-align:center;color:#A8872F;font-weight:700;">5,9% p.a.</td>
+              <td style="padding:.75rem 1rem;text-align:center;">2.000 € – 200.000 €</td>
+              <td style="padding:.75rem 1rem;text-align:center;">12 – 120 Monate</td>
+              <td style="padding:.75rem 1rem;text-align:center;border-radius:0 0 12px 0;"><span class="badge badge--success">24h</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sections services (remplies par JS) -->
+  <section id="personal"    class="service-section section-padding" scroll-margin-top="100px"></section>
+  <section id="real-estate" class="service-section section-padding" style="background:var(--color-off-white)"></section>
+  <section id="auto"        class="service-section section-padding"></section>
+  <section id="mortgage"    class="service-section section-padding" style="background:var(--color-off-white)"></section>
+  <section id="debt"        class="service-section section-padding"></section>
+
+  <!-- CTA final -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-box__content">
+          <h2>Den richtigen Kredit gefunden?</h2>
+          <p>Stellen Sie jetzt Ihren Antrag — in weniger als 10 Minuten, 100% online, ohne Schufa-Abfrage.</p>
+        </div>
+        <div class="cta-box__actions">
+          <a href="application.html" class="btn btn--primary btn--lg">Jetzt beantragen</a>
+          <a href="simulation.html"  class="btn btn--ghost btn--lg">Rate berechnen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo"><div class="footer__logo-icon">K</div>Kredit<span style="color:var(--color-accent)">Haus</span></div>
+        <p class="footer__desc">Ihr zuverlässiger Finanzpartner in Deutschland.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Kreditarten</h3>
+        <ul class="footer__links">
+          <li><a href="#personal"    class="footer__link">Privatkredit</a></li>
+          <li><a href="#real-estate" class="footer__link">Immobilienkredit</a></li>
+          <li><a href="#auto"        class="footer__link">Autokredit</a></li>
+          <li><a href="#mortgage"    class="footer__link">Hypothekenkredit</a></li>
+          <li><a href="#debt"        class="footer__link">Kreditumschuldung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Unternehmen</h3>
+        <ul class="footer__links">
+          <li><a href="about.html"   class="footer__link">Über uns</a></li>
+          <li><a href="contact.html" class="footer__link">Kontakt</a></li>
+          <li><a href="#"            class="footer__link">Karriere</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Rechtliches</h3>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Datenschutz</a></li>
+          <li><a href="#" class="footer__link">Impressum</a></li>
+          <li><a href="#" class="footer__link">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">© 2024 KreditHaus GmbH. Alle Rechte vorbehalten.</p>
+      <p class="footer__legal">Lizenziert durch die BaFin · Repräsentatives Beispiel: eff. Jahreszins ab 3,5% p.a.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/main.js"></script>
+<script defer src="js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* css/variables.css - Variables CSS globales et reset */
+
+/* ─── Import Google Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ─── Variables CSS ───────────────────────────────────────────────────────── */
+:root {
+  /* Couleurs primaires */
+  --color-primary:       #0A1628;
+  --color-primary-light: #112240;
+  --color-accent:        #C9A84C;
+  --color-accent-light:  #E8C96D;
+  --color-accent-dark:   #A8872F;
+
+  /* Couleurs neutres */
+  --color-white:         #FFFFFF;
+  --color-off-white:     #F8F6F1;
+  --color-light-gray:    #E8E4DC;
+  --color-mid-gray:      #9A9080;
+  --color-dark-gray:     #3D3828;
+
+  /* Couleurs statut */
+  --color-success:       #2E7D52;
+  --color-success-light: #D4EDDA;
+  --color-warning:       #C47A1A;
+  --color-warning-light: #FFF3CD;
+  --color-error:         #C0392B;
+  --color-error-light:   #FADBD8;
+  --color-info:          #1A5276;
+  --color-info-light:    #D6EAF8;
+
+  /* Typographie */
+  --font-display:  'Sora', sans-serif;
+  --font-body:     'DM Sans', sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  3.75rem;
+  --text-7xl:  4.5rem;
+
+  --fw-light:   300;
+  --fw-normal:  400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-extra:   800;
+
+  /* Espacements */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Border radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* Ombres */
+  --shadow-sm:  0 1px 3px rgba(10,22,40,0.08), 0 1px 2px rgba(10,22,40,0.06);
+  --shadow-md:  0 4px 12px rgba(10,22,40,0.12), 0 2px 4px rgba(10,22,40,0.08);
+  --shadow-lg:  0 10px 30px rgba(10,22,40,0.16), 0 4px 8px rgba(10,22,40,0.1);
+  --shadow-xl:  0 20px 60px rgba(10,22,40,0.20), 0 8px 16px rgba(10,22,40,0.12);
+  --shadow-gold: 0 4px 20px rgba(201,168,76,0.3);
+
+  /* Transitions */
+  --transition-fast:   all 0.15s ease;
+  --transition-base:   all 0.25s ease;
+  --transition-slow:   all 0.4s ease;
+  --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Layout */
+  --container-max:    1280px;
+  --container-narrow: 800px;
+  --nav-height:       80px;
+  --nav-height-small: 64px;
+}
+
+/* ─── Reset CSS ───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--fw-normal);
+  line-height: 1.6;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
+p {
+  color: var(--color-dark-gray);
+  line-height: 1.7;
+}
+
+/* ─── Classe utilitaires ──────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section-padding {
+  padding: var(--space-20) 0;
+}
+
+.text-gold {
+  color: var(--color-accent);
+}
+
+.text-center { text-align: center; }
+.text-left   { text-align: left; }
+.text-right  { text-align: right; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-off-white); }
+::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dark); }
+
+/* Sélection de texte */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-white);
+}

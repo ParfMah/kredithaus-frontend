@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Kreditantrag: Stellen Sie jetzt Ihren Antrag online.">
+  <title>Kreditantrag stellen – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/application.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+  </div>
+  <nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">K</div>Kredit<span>Haus</span>
+    </a>
+    <ul class="navbar__menu" id="navMenu">
+      <li><a href="index.html"      class="navbar__link">Startseite</a></li>
+      <li><a href="services.html"   class="navbar__link">Kredite</a></li>
+      <li><a href="simulation.html" class="navbar__link">Rechner</a></li>
+      <li><a href="about.html"      class="navbar__link">Über uns</a></li>
+      <li><a href="contact.html"    class="navbar__link">Kontakt</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <a href="auth.html"        class="navbar__link" data-auth="guest">Anmelden</a>
+      <a href="application.html" class="navbar__cta"  data-auth="guest">Jetzt beantragen</a>
+      <a href="dashboard.html"   class="navbar__link" data-auth="logged"><span data-user-name="first"></span></a>
+      <a href="admin.html"       class="navbar__link" data-auth="admin">Admin</a>
+      <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+    </div>
+    <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Startseite</a><span class="breadcrumb__sep">›</span><span>Kreditantrag</span></nav>
+        <div class="page-hero__content reveal">
+          <div class="section-badge">📋 Schritt für Schritt</div>
+          <h1 class="page-hero__title">Ihren Kredit <span class="text-gold">beantragen</span></h1>
+          <p class="page-hero__subtitle">Füllen Sie unser Formular in weniger als 10 Minuten aus. Keine Schufa-Abfrage bei der Anfrage.</p>
+        </div>
+
+        <!-- Indicateur de progression multi-étapes -->
+        <div class="app-progress reveal delay-200">
+          <div class="app-progress__step active" data-step="1">
+            <div class="app-progress__circle">1</div>
+            <span>Kreditart</span>
+          </div>
+          <div class="app-progress__line"></div>
+          <div class="app-progress__step" data-step="2">
+            <div class="app-progress__circle">2</div>
+            <span>Persönliche Daten</span>
+          </div>
+          <div class="app-progress__line"></div>
+          <div class="app-progress__step" data-step="3">
+            <div class="app-progress__circle">3</div>
+            <span>Finanzen</span>
+          </div>
+          <div class="app-progress__line"></div>
+          <div class="app-progress__step" data-step="4">
+            <div class="app-progress__circle">4</div>
+            <span>Überprüfung</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire multi-étapes (rempli Partie 8) -->
+    <section class="application-section section-padding">
+      <div class="container">
+        <!-- Guard : connexion requise -->
+        <div id="loginRequired" style="display:none;text-align:center;padding:3rem 0;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🔒</div>
+          <h2 style="margin-bottom:1rem;">Anmeldung erforderlich</h2>
+          <p style="color:var(--color-mid-gray);margin-bottom:2rem;">Um einen Kreditantrag zu stellen, müssen Sie sich zunächst anmelden oder ein Konto erstellen.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="auth.html?redirect=application.html" class="btn btn--primary btn--lg">Anmelden</a>
+            <a href="auth.html?mode=register&redirect=application.html" class="btn btn--secondary btn--lg">Konto erstellen</a>
+          </div>
+        </div>
+
+        <!-- Formulaire (affiché si connecté) -->
+        <div id="applicationForm" style="display:none;">
+          <div class="app-form-layout">
+            <!-- Formulaire principal -->
+            <div class="app-form-main">
+
+              <!-- Étape 1 : Type de prêt -->
+              <div class="app-step" id="step1">
+                <h2 class="app-step__title">Kreditart auswählen</h2>
+                <div class="loan-type-grid">
+                  <label class="loan-type-card">
+                    <input type="radio" name="loanType" value="personal" checked>
+                    <div class="loan-type-card__inner">
+                      <div class="loan-type-card__icon">👤</div>
+                      <div class="loan-type-card__name">Privatkredit</div>
+                      <div class="loan-type-card__rate">ab 6,9% p.a.</div>
+                    </div>
+                  </label>
+                  <label class="loan-type-card">
+                    <input type="radio" name="loanType" value="real_estate">
+                    <div class="loan-type-card__inner">
+                      <div class="loan-type-card__icon">🏠</div>
+                      <div class="loan-type-card__name">Immobilienkredit</div>
+                      <div class="loan-type-card__rate">ab 3,8% p.a.</div>
+                    </div>
+                  </label>
+                  <label class="loan-type-card">
+                    <input type="radio" name="loanType" value="auto">
+                    <div class="loan-type-card__inner">
+                      <div class="loan-type-card__icon">🚗</div>
+                      <div class="loan-type-card__name">Autokredit</div>
+                      <div class="loan-type-card__rate">ab 4,9% p.a.</div>
+                    </div>
+                  </label>
+                  <label class="loan-type-card">
+                    <input type="radio" name="loanType" value="mortgage">
+                    <div class="loan-type-card__inner">
+                      <div class="loan-type-card__icon">🏗</div>
+                      <div class="loan-type-card__name">Hypothekenkredit</div>
+                      <div class="loan-type-card__rate">ab 3,5% p.a.</div>
+                    </div>
+                  </label>
+                  <label class="loan-type-card">
+                    <input type="radio" name="loanType" value="debt_consolidation">
+                    <div class="loan-type-card__inner">
+                      <div class="loan-type-card__icon">🔄</div>
+                      <div class="loan-type-card__name">Kreditumschuldung</div>
+                      <div class="loan-type-card__rate">ab 5,9% p.a.</div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="form-group" style="margin-top:2rem">
+                  <label class="form-label">Kreditsumme <span class="required">*</span></label>
+                  <input type="number" id="appAmount" class="form-control" min="500" max="500000" placeholder="z.B. 15000" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Laufzeit in Monaten <span class="required">*</span></label>
+                  <select id="appDuration" class="form-control form-select" required>
+                    <option value="">Bitte wählen</option>
+                    <option value="6">6 Monate</option>
+                    <option value="12">12 Monate (1 Jahr)</option>
+                    <option value="24">24 Monate (2 Jahre)</option>
+                    <option value="36" selected>36 Monate (3 Jahre)</option>
+                    <option value="48">48 Monate (4 Jahre)</option>
+                    <option value="60">60 Monate (5 Jahre)</option>
+                    <option value="84">84 Monate (7 Jahre)</option>
+                    <option value="120">120 Monate (10 Jahre)</option>
+                    <option value="180">180 Monate (15 Jahre)</option>
+                    <option value="240">240 Monate (20 Jahre)</option>
+                    <option value="300">300 Monate (25 Jahre)</option>
+                    <option value="360">360 Monate (30 Jahre)</option>
+                  </select>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Verwendungszweck</label>
+                  <input type="text" id="appPurpose" class="form-control" placeholder="z.B. Renovierung, Fahrzeugkauf...">
+                </div>
+              </div>
+
+              <!-- Étape 2 : Données personnelles -->
+              <div class="app-step" id="step2" style="display:none">
+                <h2 class="app-step__title">Persönliche Daten</h2>
+                <div class="grid-2" style="gap:1rem">
+                  <div class="form-group">
+                    <label class="form-label">Vorname <span class="required">*</span></label>
+                    <input type="text" id="appFirstName" class="form-control" required>
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Nachname <span class="required">*</span></label>
+                    <input type="text" id="appLastName" class="form-control" required>
+                    <span class="form-error"></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">E-Mail-Adresse <span class="required">*</span></label>
+                  <input type="email" id="appEmail" class="form-control" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Telefonnummer</label>
+                  <input type="tel" id="appPhone" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Geburtsdatum <span class="required">*</span></label>
+                  <input type="date" id="appDob" class="form-control" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Straße und Hausnummer</label>
+                  <input type="text" id="appStreet" class="form-control" placeholder="Musterstraße 1">
+                </div>
+                <div class="grid-2" style="gap:1rem">
+                  <div class="form-group">
+                    <label class="form-label">PLZ</label>
+                    <input type="text" id="appPostal" class="form-control" placeholder="10115" maxlength="5">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Stadt</label>
+                    <input type="text" id="appCity" class="form-control" placeholder="Berlin">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Étape 3 : Finances -->
+              <div class="app-step" id="step3" style="display:none">
+                <h2 class="app-step__title">Finanzielle Situation</h2>
+                <div class="form-group">
+                  <label class="form-label">Beschäftigungsstatus <span class="required">*</span></label>
+                  <select id="appEmployment" class="form-control form-select" required>
+                    <option value="">Bitte wählen</option>
+                    <option value="employed">Angestellt</option>
+                    <option value="self_employed">Selbstständig</option>
+                    <option value="civil_servant">Beamter / Beamtin</option>
+                    <option value="retired">Rentner / Rentnerin</option>
+                    <option value="unemployed">Arbeitssuchend</option>
+                    <option value="student">Student / Studentin</option>
+                  </select>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Monatliches Nettoeinkommen (€) <span class="required">*</span></label>
+                  <input type="number" id="appIncome" class="form-control" min="0" placeholder="z.B. 2500" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bestehende Kredite?</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="existingLoans" value="false" checked>
+                      <span>Nein</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="existingLoans" value="true">
+                      <span>Ja</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group" id="existingAmountGroup" style="display:none">
+                  <label class="form-label">Monatliche Rate bestehender Kredite (€)</label>
+                  <input type="number" id="appExistingAmount" class="form-control" min="0" placeholder="z.B. 300">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Zusätzliche Informationen</label>
+                  <textarea id="appAdditional" class="form-control" rows="3" placeholder="Weitere relevante Informationen..."></textarea>
+                </div>
+              </div>
+
+              <!-- Étape 4 : Récapitulatif -->
+              <div class="app-step" id="step4" style="display:none">
+                <h2 class="app-step__title">Antrag überprüfen</h2>
+                <div id="appSummary" class="app-summary"></div>
+                <div class="form-group" style="margin-top:1.5rem">
+                  <label class="contact-checkbox">
+                    <input type="checkbox" id="appTerms" required>
+                    <span>Ich habe die <a href="#">AGB</a> und die <a href="#">Datenschutzerklärung</a> gelesen und akzeptiert.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Navigation étapes -->
+              <div class="app-nav-btns">
+                <button type="button" class="btn btn--secondary btn--lg" id="appPrevBtn" style="display:none">← Zurück</button>
+                <button type="button" class="btn btn--primary btn--lg"  id="appNextBtn">Weiter →</button>
+                <button type="button" class="btn btn--primary btn--lg"  id="appSubmitBtn" style="display:none">
+                  Antrag einreichen ✓
+                </button>
+              </div>
+
+              <!-- Message de succès -->
+              <div id="appSuccess" style="display:none;text-align:center;padding:2rem 0;">
+                <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+                <h2>Antrag erfolgreich eingereicht!</h2>
+                <p style="margin:1rem 0;color:var(--color-mid-gray)">Ihr Antrag wurde registriert. Sie erhalten innerhalb von 24 Stunden eine Rückmeldung per E-Mail.</p>
+                <div id="appSuccessNumber" style="font-size:1.2rem;font-weight:700;color:var(--color-accent);margin:1rem 0;"></div>
+                <a href="dashboard.html" class="btn btn--primary btn--lg" style="margin-top:1rem">Zum Dashboard</a>
+              </div>
+            </div>
+
+            <!-- Panneau latéral récapitulatif -->
+            <div class="app-sidebar reveal delay-200">
+              <div class="app-sidebar__card">
+                <h3>Ihre Auswahl</h3>
+                <div class="app-sidebar__item">
+                  <span>Kreditart</span>
+                  <strong id="sidebarLoanType">Privatkredit</strong>
+                </div>
+                <div class="app-sidebar__item">
+                  <span>Kreditsumme</span>
+                  <strong id="sidebarAmount">—</strong>
+                </div>
+                <div class="app-sidebar__item">
+                  <span>Laufzeit</span>
+                  <strong id="sidebarDuration">—</strong>
+                </div>
+                <div class="app-sidebar__divider"></div>
+                <div class="app-sidebar__item app-sidebar__item--highlight">
+                  <span>Est. Monatsrate</span>
+                  <strong id="sidebarMonthly">—</strong>
+                </div>
+                <div class="app-sidebar__item">
+                  <span>Zinssatz ab</span>
+                  <strong id="sidebarRate">6,9% p.a.</strong>
+                </div>
+              </div>
+              <div class="app-sidebar__trust">
+                <div class="app-sidebar__trust-item">🔒 256-Bit SSL Verschlüsselung</div>
+                <div class="app-sidebar__trust-item">✅ Keine Schufa-Abfrage bei Anfrage</div>
+                <div class="app-sidebar__trust-item">⚡ Antwort innerhalb 24 Stunden</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand"><div class="footer__logo"><div class="footer__logo-icon">K</div>Kredit<span style="color:var(--color-accent)">Haus</span></div><p class="footer__desc">Ihr zuverlässiger Finanzpartner.</p></div>
+      <div><h3 class="footer__col-title">Kreditarten</h3><ul class="footer__links"><li><a href="services.html" class="footer__link">Alle Kredite</a></li></ul></div>
+      <div><h3 class="footer__col-title">Unternehmen</h3><ul class="footer__links"><li><a href="about.html" class="footer__link">Über uns</a></li></ul></div>
+      <div><h3 class="footer__col-title">Rechtliches</h3><ul class="footer__links"><li><a href="#" class="footer__link">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copyright">© 2024 KreditHaus GmbH.</p></div>
+  </div></footer>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/application.js"></script>
+</body>
+</html>

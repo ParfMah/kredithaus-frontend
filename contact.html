@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Kontakt: Erreichen Sie uns per Telefon, E-Mail oder online.">
+  <title>Kontakt – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+  </div>
+  <nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">K</div>Kredit<span>Haus</span>
+    </a>
+    <ul class="navbar__menu" id="navMenu">
+      <li><a href="index.html"      class="navbar__link">Startseite</a></li>
+      <li><a href="services.html"   class="navbar__link">Kredite</a></li>
+      <li><a href="simulation.html" class="navbar__link">Rechner</a></li>
+      <li><a href="about.html"      class="navbar__link">Über uns</a></li>
+      <li><a href="contact.html"    class="navbar__link">Kontakt</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <a href="auth.html"        class="navbar__link" data-auth="guest">Anmelden</a>
+      <a href="application.html" class="navbar__cta"  data-auth="guest">Jetzt beantragen</a>
+      <a href="dashboard.html"   class="navbar__link" data-auth="logged"><span data-user-name="first"></span></a>
+      <a href="admin.html"       class="navbar__link" data-auth="admin">Admin</a>
+      <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+    </div>
+    <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Startseite</a><span class="breadcrumb__sep">›</span><span>Kontakt</span></nav>
+        <div class="page-hero__content reveal">
+          <div class="section-badge">📞 Wir sind für Sie da</div>
+          <h1 class="page-hero__title">Nehmen Sie <span class="text-gold">Kontakt</span> auf</h1>
+          <p class="page-hero__subtitle">Unser Beraterteam steht Ihnen Montag bis Freitag von 9:00 bis 18:00 Uhr zur Verfügung.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section contact principale (remplie Partie 7) -->
+    <section class="contact-main section-padding">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Informations de contact -->
+          <div class="contact-info reveal">
+            <h2>Kontaktinformationen</h2>
+            <div class="contact-info__items" id="contactInfoItems">
+              <!-- Rempli par JS -->
+            </div>
+            <div class="contact-info__hours">
+              <h3>Öffnungszeiten</h3>
+              <div class="hours-grid">
+                <span>Montag – Freitag</span><span>09:00 – 18:00 Uhr</span>
+                <span>Samstag</span><span>10:00 – 14:00 Uhr</span>
+                <span>Sonntag</span><span>Geschlossen</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de contact -->
+          <div class="contact-form-wrap reveal delay-200">
+            <h2>Nachricht senden</h2>
+            <form id="contactForm" novalidate>
+              <div class="grid-2" style="gap:1rem">
+                <div class="form-group">
+                  <label class="form-label">Vorname <span class="required">*</span></label>
+                  <input type="text" id="contactFirstName" class="form-control" placeholder="Max" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nachname <span class="required">*</span></label>
+                  <input type="text" id="contactLastName" class="form-control" placeholder="Mustermann" required>
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">E-Mail-Adresse <span class="required">*</span></label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="max@beispiel.de" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefonnummer</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="+49 30 12345678">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Betreff <span class="required">*</span></label>
+                <select id="contactSubject" class="form-control form-select" required>
+                  <option value="">Bitte auswählen</option>
+                  <option value="loan_info">Kreditanfrage</option>
+                  <option value="existing">Bestehendes Dossier</option>
+                  <option value="documents">Dokumente</option>
+                  <option value="technical">Technische Hilfe</option>
+                  <option value="other">Sonstiges</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ihre Nachricht <span class="required">*</span></label>
+                <textarea id="contactMessage" class="form-control" rows="5" placeholder="Schreiben Sie uns Ihr Anliegen..." required></textarea>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="contact-checkbox">
+                  <input type="checkbox" id="contactPrivacy" required>
+                  <span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und akzeptiert.</span>
+                </label>
+                <span class="form-error" id="contactPrivacyError"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;" id="contactSubmit">
+                Nachricht senden
+              </button>
+              <div id="contactResult"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="contact-faq section-padding">
+      <div class="container container--narrow">
+        <div class="section-header reveal">
+          <div class="section-badge">❓ Häufige Fragen</div>
+          <h2 class="section-title">Häufig gestellte <span>Fragen</span></h2>
+        </div>
+        <div class="faq-list reveal" id="contactFaq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand"><div class="footer__logo"><div class="footer__logo-icon">K</div>Kredit<span style="color:var(--color-accent)">Haus</span></div><p class="footer__desc">Ihr zuverlässiger Finanzpartner in Deutschland.</p></div>
+      <div><h3 class="footer__col-title">Kreditarten</h3><ul class="footer__links"><li><a href="services.html" class="footer__link">Alle Kredite</a></li></ul></div>
+      <div><h3 class="footer__col-title">Unternehmen</h3><ul class="footer__links"><li><a href="about.html" class="footer__link">Über uns</a></li><li><a href="contact.html" class="footer__link">Kontakt</a></li></ul></div>
+      <div><h3 class="footer__col-title">Rechtliches</h3><ul class="footer__links"><li><a href="#" class="footer__link">Datenschutz</a></li><li><a href="#" class="footer__link">Impressum</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copyright">© 2024 KreditHaus GmbH. Alle Rechte vorbehalten.</p></div>
+  </div></footer>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/contact.js"></script>
+</body>
+</html>

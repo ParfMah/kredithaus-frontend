@@ -1,0 +1,176 @@
+<!-- 
+  TEMPLATE HTML DE BASE - Reproduire cette structure dans chaque page
+  Langue : allemand (interface) | Code/commentaires : français
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus - Ihr zuverlässiger Finanzpartner in Deutschland">
+  <meta name="theme-color" content="#0A1628">
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="KreditHaus - Schnelle Kredite">
+  <meta property="og:description" content="Personalkredit, Immobilienkredit, Autokredit und mehr">
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="de_DE">
+
+  <title>KreditHaus – [PAGE_TITLE]</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <!-- CSS spécifique page (ex: css/home.css) -->
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+
+  <!-- Accessibilité -->
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <!-- ─── Loader de page ──────────────────────────────────────────────────── -->
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center">
+      <div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">
+        Kredit<span style="color:#fff">Haus</span>
+      </div>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <!-- ─── Navigation ─────────────────────────────────────────────────────── -->
+  <nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+    <div class="navbar__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">K</div>
+        Kredit<span>Haus</span>
+      </a>
+
+      <!-- Menu principal -->
+      <ul class="navbar__menu" id="navMenu" role="list">
+        <li><a href="index.html"       class="navbar__link">Startseite</a></li>
+        <li><a href="services.html"    class="navbar__link">Kredite</a></li>
+        <li><a href="simulation.html"  class="navbar__link">Rechner</a></li>
+        <li><a href="about.html"       class="navbar__link">Über uns</a></li>
+        <li><a href="contact.html"     class="navbar__link">Kontakt</a></li>
+
+        <!-- Actions mobiles dans le menu -->
+        <div class="navbar__actions-mobile">
+          <a href="auth.html"        class="btn btn--ghost" data-auth="guest">Anmelden</a>
+          <a href="application.html" class="btn btn--primary" data-auth="guest">Jetzt beantragen</a>
+          <a href="dashboard.html"   class="btn btn--primary" data-auth="logged">Mein Konto</a>
+          <button class="btn btn--ghost" data-action="logout" data-auth="logged">Abmelden</button>
+        </div>
+      </ul>
+
+      <!-- Actions desktop -->
+      <div class="navbar__actions">
+        <!-- État : non connecté -->
+        <a href="auth.html" class="navbar__link" data-auth="guest">Anmelden</a>
+        <a href="application.html" class="navbar__cta" data-auth="guest">Jetzt beantragen</a>
+
+        <!-- État : connecté -->
+        <a href="dashboard.html" class="navbar__link" data-auth="logged">
+          <span data-user-name="first"></span>
+        </a>
+        <a href="admin.html" class="navbar__link" data-auth="admin">Admin</a>
+        <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+      </div>
+
+      <!-- Burger -->
+      <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── Contenu principal ───────────────────────────────────────────────── -->
+  <main id="main-content">
+    <!-- CONTENU PAGE ICI -->
+  </main>
+
+  <!-- ─── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Colonne marque -->
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__logo-icon">K</div>
+            Kredit<span style="color:var(--color-accent)">Haus</span>
+          </div>
+          <p class="footer__desc">
+            Ihr zuverlässiger Finanzpartner in Deutschland. Schnelle, transparente und faire Kredite für Ihre Lebensziele.
+          </p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+            <a href="#" class="footer__social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer__social-link" aria-label="Instagram">◻</a>
+          </div>
+        </div>
+
+        <!-- Colonne services -->
+        <div>
+          <h3 class="footer__col-title">Kreditarten</h3>
+          <ul class="footer__links">
+            <li><a href="services.html#personal"       class="footer__link">Privatkredit</a></li>
+            <li><a href="services.html#real-estate"    class="footer__link">Immobilienkredit</a></li>
+            <li><a href="services.html#auto"           class="footer__link">Autokredit</a></li>
+            <li><a href="services.html#mortgage"       class="footer__link">Hypothekenkredit</a></li>
+            <li><a href="services.html#debt"           class="footer__link">Kreditumschuldung</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne entreprise -->
+        <div>
+          <h3 class="footer__col-title">Unternehmen</h3>
+          <ul class="footer__links">
+            <li><a href="about.html"     class="footer__link">Über uns</a></li>
+            <li><a href="contact.html"   class="footer__link">Kontakt</a></li>
+            <li><a href="#"              class="footer__link">Karriere</a></li>
+            <li><a href="#"              class="footer__link">Presse</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne légal -->
+        <div>
+          <h3 class="footer__col-title">Rechtliches</h3>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Datenschutz</a></li>
+            <li><a href="#" class="footer__link">Impressum</a></li>
+            <li><a href="#" class="footer__link">AGB</a></li>
+            <li><a href="#" class="footer__link">Cookie-Richtlinien</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Barre basse -->
+      <div class="footer__bottom">
+        <p class="footer__copyright" id="footerCopyright">
+          © 2024 KreditHaus GmbH. Alle Rechte vorbehalten.
+        </p>
+        <p class="footer__legal">
+          Lizenziert durch die BaFin · Repräsentatives Beispiel: eff. Jahreszins 6,9% p.a.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Scripts ─────────────────────────────────────────────────────────── -->
+  <script defer src="js/main.js"></script>
+  <!-- Script spécifique page (ex: <script defer src="js/home.js"></script>) -->
+
+</body>
+</html>

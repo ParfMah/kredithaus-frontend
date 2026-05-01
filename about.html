@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Über uns: Erfahren Sie mehr über unsere Geschichte, unsere Werte und unser Team.">
+  <title>Über uns – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+<div id="pageLoader" class="page-loader">
+  <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+</div>
+<nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">K</div>Kredit<span>Haus</span>
+    </a>
+    <ul class="navbar__menu" id="navMenu">
+      <li><a href="index.html"      class="navbar__link">Startseite</a></li>
+      <li><a href="services.html"   class="navbar__link">Kredite</a></li>
+      <li><a href="simulation.html" class="navbar__link">Rechner</a></li>
+      <li><a href="about.html"      class="navbar__link">Über uns</a></li>
+      <li><a href="contact.html"    class="navbar__link">Kontakt</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <a href="auth.html"        class="navbar__link" data-auth="guest">Anmelden</a>
+      <a href="application.html" class="navbar__cta"  data-auth="guest">Jetzt beantragen</a>
+      <a href="dashboard.html"   class="navbar__link" data-auth="logged"><span data-user-name="first"></span></a>
+      <a href="admin.html"       class="navbar__link" data-auth="admin">Admin</a>
+      <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+    </div>
+    <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Startseite</a><span class="breadcrumb__sep">›</span><span>Über uns</span></nav>
+      <div class="page-hero__content reveal">
+        <div class="section-badge">🏛 Seit 2015</div>
+        <h1 class="page-hero__title">Wir glauben an <span class="text-gold">faire</span><br>Finanzierung</h1>
+        <p class="page-hero__subtitle">KreditHaus wurde gegründet, um Finanzierung zugänglicher, transparenter und fairer zu machen — für jeden Menschen in Deutschland.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-mission section-padding" id="mission"></section>
+  <section class="about-values  section-padding" id="values"></section>
+  <section class="about-stats   section-padding" id="stats"></section>
+  <section class="about-team    section-padding" id="team"></section>
+  <section class="about-timeline section-padding" id="timeline"></section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-box__content">
+          <h2>Werden Sie Teil unserer Community</h2>
+          <p>Über 50.000 Kunden vertrauen bereits auf KreditHaus. Jetzt Ihren Kredit beantragen.</p>
+        </div>
+        <div class="cta-box__actions">
+          <a href="application.html" class="btn btn--primary btn--lg">Kredit beantragen</a>
+          <a href="contact.html"     class="btn btn--ghost btn--lg">Kontakt aufnehmen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="footer__grid">
+    <div class="footer__brand"><div class="footer__logo"><div class="footer__logo-icon">K</div>Kredit<span style="color:var(--color-accent)">Haus</span></div><p class="footer__desc">Ihr zuverlässiger Finanzpartner in Deutschland.</p></div>
+    <div><h3 class="footer__col-title">Kreditarten</h3><ul class="footer__links"><li><a href="services.html" class="footer__link">Alle Kredite</a></li></ul></div>
+    <div><h3 class="footer__col-title">Unternehmen</h3><ul class="footer__links"><li><a href="about.html" class="footer__link">Über uns</a></li><li><a href="contact.html" class="footer__link">Kontakt</a></li></ul></div>
+    <div><h3 class="footer__col-title">Rechtliches</h3><ul class="footer__links"><li><a href="#" class="footer__link">Datenschutz</a></li><li><a href="#" class="footer__link">Impressum</a></li></ul></div>
+  </div>
+  <div class="footer__bottom"><p class="footer__copyright">© 2024 KreditHaus GmbH. Alle Rechte vorbehalten.</p></div>
+</div></footer>
+
+<script defer src="js/main.js"></script>
+<script defer src="js/about.js"></script>
+</body>
+</html>

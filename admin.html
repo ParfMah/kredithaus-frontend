@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Administration">
+  <title>Administration – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body class="admin-body">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+  </div>
+
+  <div class="admin-layout">
+
+    <!-- ─── Sidebar admin ────────────────────────────────────────────────── -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar__header">
+        <a href="index.html" class="admin-sidebar__logo">
+          <div class="navbar__logo-icon">K</div>
+          <span>Kredit<strong style="color:var(--color-accent)">Haus</strong></span>
+        </a>
+        <div class="admin-sidebar__tag">ADMIN</div>
+      </div>
+
+      <div class="admin-sidebar__user">
+        <div class="admin-sidebar__avatar" id="adminAvatar">A</div>
+        <div>
+          <div class="admin-sidebar__name" id="adminName">Administrator</div>
+          <div class="admin-sidebar__role">Super Admin</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav__group">
+          <div class="admin-nav__group-title">Übersicht</div>
+          <a class="admin-nav__link active" data-section="dashboard">
+            <span>📊</span> Dashboard
+          </a>
+        </div>
+        <div class="admin-nav__group">
+          <div class="admin-nav__group-title">Verwaltung</div>
+          <a class="admin-nav__link" data-section="loans">
+            <span>📋</span> Kreditanträge
+            <span class="admin-nav__badge" id="pendingBadge">0</span>
+          </a>
+          <a class="admin-nav__link" data-section="users">
+            <span>👥</span> Benutzer
+          </a>
+          <a class="admin-nav__link" data-section="documents">
+            <span>📁</span> Dokumente
+          </a>
+        </div>
+        <div class="admin-nav__group">
+          <div class="admin-nav__group-title">CMS</div>
+          <a class="admin-nav__link" data-section="content">
+            <span>✏️</span> Inhalte verwalten
+          </a>
+          <a class="admin-nav__link" data-section="rates">
+            <span>💹</span> Zinssätze
+          </a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <a href="index.html" class="btn btn--ghost btn--sm" style="width:100%;justify-content:center;margin-bottom:.5rem">
+          ← Website ansehen
+        </a>
+        <button class="btn btn--ghost btn--sm" data-action="logout" style="width:100%;justify-content:center">
+          Abmelden
+        </button>
+      </div>
+    </aside>
+
+    <!-- ─── Contenu admin ─────────────────────────────────────────────────── -->
+    <main class="admin-main" id="main-content">
+
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <button class="admin-topbar__menu" id="adminSidebarToggle">☰</button>
+        <div class="admin-topbar__title" id="adminSectionTitle">Dashboard</div>
+        <div class="admin-topbar__actions">
+          <div class="admin-topbar__notification" id="adminNotifBell" title="Ausstehende Anträge">
+            🔔 <span id="notifCount" class="admin-notif-badge">0</span>
+          </div>
+          <span id="adminTopName" style="font-size:.875rem;color:rgba(255,255,255,.7)"></span>
+        </div>
+      </div>
+
+      <!-- ─── Dashboard principal ────────────────────────────────────────── -->
+      <section class="admin-section" id="sectionDashboard">
+        <h1 class="admin-section__title">Willkommen im Admin-Bereich</h1>
+
+        <!-- KPI cards -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-card__icon" style="background:rgba(26,82,118,.15);color:var(--color-info)">👥</div>
+            <div class="admin-kpi-card__num" id="kpiUsers">—</div>
+            <div class="admin-kpi-card__label">Benutzer gesamt</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-card__icon" style="background:rgba(196,122,26,.15);color:var(--color-warning)">⏳</div>
+            <div class="admin-kpi-card__num" id="kpiPending">—</div>
+            <div class="admin-kpi-card__label">Ausstehende Anträge</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-card__icon" style="background:rgba(46,125,82,.15);color:var(--color-success)">✅</div>
+            <div class="admin-kpi-card__num" id="kpiAccepted">—</div>
+            <div class="admin-kpi-card__label">Genehmigte Anträge</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-card__icon" style="background:rgba(201,168,76,.15);color:var(--color-accent)">💶</div>
+            <div class="admin-kpi-card__num" id="kpiAmount">—</div>
+            <div class="admin-kpi-card__label">Vergabevolumen</div>
+          </div>
+        </div>
+
+        <!-- Dernières demandes -->
+        <div class="admin-card">
+          <div class="admin-card__header">
+            <h2>Neueste Anträge</h2>
+            <button class="btn btn--primary btn--sm" data-section="loans">Alle anzeigen</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr>
+                <th>Dossiernr.</th>
+                <th>Kunde</th>
+                <th>Kreditart</th>
+                <th>Betrag</th>
+                <th>Status</th>
+                <th>Datum</th>
+                <th>Aktion</th>
+              </tr></thead>
+              <tbody id="dashRecentLoans"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Répartition par type de prêt -->
+        <div class="admin-chart-card">
+          <h2>Anträge nach Kreditart</h2>
+          <div class="admin-bars" id="loanTypeBars"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : Kreditanträge ────────────────────────────────────── -->
+      <section class="admin-section" id="sectionLoans" style="display:none">
+        <div class="admin-section__header">
+          <h1 class="admin-section__title">Kreditanträge</h1>
+          <div class="admin-filters">
+            <select id="filterStatus" class="form-control form-select" style="width:auto">
+              <option value="">Alle Status</option>
+              <option value="pending">Ausstehend</option>
+              <option value="under_review">In Prüfung</option>
+              <option value="accepted">Akzeptiert</option>
+              <option value="rejected">Abgelehnt</option>
+              <option value="documents_received">Dokumente erhalten</option>
+              <option value="completed">Abgeschlossen</option>
+            </select>
+            <select id="filterType" class="form-control form-select" style="width:auto">
+              <option value="">Alle Kreditarten</option>
+              <option value="personal">Privatkredit</option>
+              <option value="real_estate">Immobilienkredit</option>
+              <option value="auto">Autokredit</option>
+              <option value="mortgage">Hypothekenkredit</option>
+              <option value="debt_consolidation">Kreditumschuldung</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr>
+                <th>Dossiernr.</th>
+                <th>Kunde</th>
+                <th>Kreditart</th>
+                <th>Betrag</th>
+                <th>Laufzeit</th>
+                <th>Monatsrate</th>
+                <th>Status</th>
+                <th>Datum</th>
+                <th>Aktionen</th>
+              </tr></thead>
+              <tbody id="adminLoansTable"></tbody>
+            </table>
+          </div>
+          <div class="admin-pagination" id="loansPagination"></div>
+        </div>
+
+        <!-- Modal traitement demande -->
+        <div class="modal-overlay" id="loanModal">
+          <div class="modal" style="max-width:700px" id="loanModalContent"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : Benutzer ─────────────────────────────────────────── -->
+      <section class="admin-section" id="sectionUsers" style="display:none">
+        <div class="admin-section__header">
+          <h1 class="admin-section__title">Benutzerverwaltung</h1>
+          <div class="admin-search">
+            <input type="search" id="userSearch" class="form-control" placeholder="Suchen...">
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr>
+                <th>Name</th>
+                <th>E-Mail</th>
+                <th>Telefon</th>
+                <th>Rolle</th>
+                <th>Registriert</th>
+                <th>Status</th>
+                <th>Aktionen</th>
+              </tr></thead>
+              <tbody id="adminUsersTable"></tbody>
+            </table>
+          </div>
+          <div class="admin-pagination" id="usersPagination"></div>
+        </div>
+
+        <div class="modal-overlay" id="userModal">
+          <div class="modal" id="userModalContent"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : Dokumente ────────────────────────────────────────── -->
+      <section class="admin-section" id="sectionDocuments" style="display:none">
+        <div class="admin-section__header">
+          <h1 class="admin-section__title">Dokumentenverwaltung</h1>
+        </div>
+        <div class="admin-card">
+          <p style="color:var(--color-mid-gray)">Wählen Sie einen Kreditantrag aus der Liste, um die eingereichten Dokumente einzusehen.</p>
+          <div id="adminDocsList" style="margin-top:1.5rem"></div>
+        </div>
+      </section>
+
+      <!-- ─── Section : CMS Contenu ──────────────────────────────────────── -->
+      <section class="admin-section" id="sectionContent" style="display:none">
+        <div class="admin-section__header">
+          <h1 class="admin-section__title">Website-Inhalte verwalten</h1>
+        </div>
+        <div id="cmsContentGrid" class="admin-cms-grid"></div>
+      </section>
+
+      <!-- ─── Section : Zinssätze ───────────────────────────────────────── -->
+      <section class="admin-section" id="sectionRates" style="display:none">
+        <div class="admin-section__header">
+          <h1 class="admin-section__title">Zinssätze verwalten</h1>
+        </div>
+        <div class="admin-card">
+          <p style="color:var(--color-mid-gray);margin-bottom:1.5rem">Änderungen werden sofort auf der Website und im Kreditrechner wirksam.</p>
+          <div id="ratesForm"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/admin.js"></script>
+</body>
+</html>

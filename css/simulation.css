@@ -1,0 +1,399 @@
+/* css/simulation.css - Styles page calculateur de prêt */
+
+/* ─── Layout simulateur ───────────────────────────────────────────────────── */
+.simulator-section { background: var(--color-off-white); }
+
+.simulator-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ─── Panneau de contrôle ─────────────────────────────────────────────────── */
+.simulator__controls {
+  background: var(--color-white);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-light-gray);
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.simulator__title {
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-light-gray);
+}
+
+/* Badge valeur slider */
+.sim-value-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  background: var(--color-primary);
+  color: var(--color-accent);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  font-family: var(--font-display);
+  margin-left: auto;
+}
+
+/* Slider personnalisé */
+.sim-slider {
+  width: 100%;
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, var(--color-accent) 0%, var(--color-light-gray) 0%);
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+  margin: var(--space-2) 0;
+}
+
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 3px solid var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(201,168,76,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sim-slider::-webkit-slider-thumb:hover,
+.sim-slider:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 4px 16px rgba(201,168,76,0.5);
+}
+
+.sim-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-mid-gray);
+  margin-top: var(--space-1);
+}
+
+/* Taux affiché */
+.sim-rate-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  color: var(--color-dark-gray);
+  margin: var(--space-4) 0;
+}
+
+.sim-rate-display strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-dark);
+}
+
+/* ─── Panneau résultats ───────────────────────────────────────────────────── */
+.simulator__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Carte résultat principal */
+.sim-result-card {
+  background: linear-gradient(135deg, var(--color-primary), #1a3a6b);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  color: var(--color-white);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-result-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(201,168,76,0.06);
+  border-radius: 50%;
+}
+
+.sim-result-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.sim-result-monthly > span {
+  display: block;
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.55);
+  margin-bottom: var(--space-2);
+}
+
+.sim-result-monthly > strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: var(--fw-extra);
+  color: var(--color-accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.sim-result-badge {
+  padding: var(--space-2) var(--space-4);
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--color-accent-light);
+  font-weight: var(--fw-medium);
+}
+
+.sim-result-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+
+.sim-breakdown-item {
+  text-align: center;
+}
+
+.sim-breakdown-item > span {
+  display: block;
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: var(--space-1);
+}
+
+.sim-breakdown-item > strong {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: rgba(255,255,255,0.9);
+}
+
+.sim-breakdown-item--total > strong {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+}
+
+/* ─── Graphique amortissement ─────────────────────────────────────────────── */
+.sim-chart-container {
+  background: var(--color-white);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light-gray);
+}
+
+.sim-chart-container h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-5);
+  color: var(--color-primary);
+}
+
+.sim-chart {
+  position: relative;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.sim-chart-bar {
+  flex: 1;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: height 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.sim-chart-bar--principal {
+  background: linear-gradient(180deg, var(--color-primary), #1a3a6b);
+}
+
+.sim-chart-bar--interest {
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark));
+}
+
+.sim-chart-legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.sim-chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-mid-gray);
+}
+
+.sim-chart-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── Tableau amortissement ───────────────────────────────────────────────── */
+.sim-table-container {
+  background: var(--color-white);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light-gray);
+}
+
+.sim-table-container h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-5);
+  color: var(--color-primary);
+}
+
+.sim-table-scroll {
+  overflow-x: auto;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.sim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.sim-table th {
+  background: var(--color-off-white);
+  padding: var(--space-3) var(--space-4);
+  text-align: right;
+  font-weight: var(--fw-semi);
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+
+.sim-table th:first-child { text-align: center; }
+
+.sim-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: right;
+  border-bottom: 1px solid var(--color-light-gray);
+  color: var(--color-dark-gray);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-table td:first-child {
+  text-align: center;
+  font-weight: var(--fw-semi);
+  color: var(--color-primary);
+}
+
+.sim-table tr:hover td { background: rgba(201,168,76,0.04); }
+
+.sim-table tr:last-child td {
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  background: rgba(201,168,76,0.06);
+}
+
+/* ─── FAQ simulation ──────────────────────────────────────────────────────── */
+.sim-faq { background: var(--color-white); }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background: var(--color-off-white);
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: var(--text-base);
+  font-weight: var(--fw-semi);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  gap: var(--space-4);
+}
+
+.faq-item__question:hover { color: var(--color-accent); }
+
+.faq-item__icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: var(--color-accent);
+}
+
+.faq-item.open .faq-item__icon { transform: rotate(45deg); }
+
+.faq-item__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-item.open .faq-item__answer { max-height: 300px; }
+
+.faq-item__answer > p {
+  padding: 0 var(--space-6) var(--space-5);
+  font-size: var(--text-base);
+  color: var(--color-mid-gray);
+  line-height: 1.7;
+}
+
+/* ─── Responsive simulation ───────────────────────────────────────────────── */
+@media (max-width: 1279px) {
+  .simulator-layout { grid-template-columns: 320px 1fr; }
+}
+
+@media (max-width: 1023px) {
+  .simulator-layout { grid-template-columns: 1fr; }
+  .simulator__controls { position: static; }
+  .sim-result-breakdown { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+
+@media (max-width: 767px) {
+  .sim-result-breakdown { grid-template-columns: repeat(3, 1fr); }
+}

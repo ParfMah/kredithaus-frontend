@@ -1,0 +1,139 @@
+/* css/contact.css - Styles page Kontakt */
+
+.contact-main { background: var(--color-off-white); }
+
+/* ─── Layout contact ──────────────────────────────────────────────────────── */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ─── Infos de contact ────────────────────────────────────────────────────── */
+.contact-info {
+  background: var(--color-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  color: var(--color-white);
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.contact-info h2 {
+  font-size: var(--text-xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.contact-info__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.contact-info__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.contact-info__icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-info__label {
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.4);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.contact-info__value {
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.85);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+}
+
+/* Horaires */
+.contact-info__hours {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.contact-info__hours h3 {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semi);
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  color: var(--color-white);
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3) var(--space-6);
+  font-size: var(--text-sm);
+}
+
+.hours-grid span:nth-child(odd) { color: rgba(255,255,255,0.55); }
+.hours-grid span:nth-child(even) {
+  color: var(--color-accent-light);
+  font-weight: var(--fw-medium);
+  text-align: right;
+}
+
+/* ─── Formulaire de contact ───────────────────────────────────────────────── */
+.contact-form-wrap {
+  background: var(--color-white);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-light-gray);
+}
+
+.contact-form-wrap h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-light-gray);
+}
+
+/* ─── FAQ contact ─────────────────────────────────────────────────────────── */
+.contact-faq { background: var(--color-white); }
+
+/* ─── Responsive contact ──────────────────────────────────────────────────── */
+@media (max-width: 1279px) {
+  .contact-layout { grid-template-columns: 320px 1fr; }
+}
+
+@media (max-width: 1023px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-info { position: static; }
+}
+
+@media (max-width: 767px) {
+  .contact-form-wrap { padding: var(--space-5); }
+  .contact-info { padding: var(--space-5); }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Anmelden oder Konto erstellen.">
+  <title>Anmelden – KreditHaus</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body class="auth-body">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div id="pageLoader" class="page-loader">
+    <div style="text-align:center"><div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div><div class="loader"></div></div>
+  </div>
+
+  <!-- Fond animé -->
+  <div class="auth-bg">
+    <div class="auth-bg__gradient"></div>
+    <div class="auth-bg__shapes">
+      <div class="auth-shape auth-shape--1"></div>
+      <div class="auth-shape auth-shape--2"></div>
+      <div class="auth-shape auth-shape--3"></div>
+    </div>
+  </div>
+
+  <main id="main-content" class="auth-main">
+    <!-- Colonne gauche : branding -->
+    <div class="auth-brand animate-fadeInLeft">
+      <a href="index.html" class="auth-brand__logo">
+        <div class="navbar__logo-icon" style="width:48px;height:48px;font-size:1.4rem;">K</div>
+        <span>Kredit<strong style="color:var(--color-accent)">Haus</strong></span>
+      </a>
+      <h1 class="auth-brand__tagline">Ihr Finanzpartner<br>für jeden Schritt.</h1>
+      <ul class="auth-brand__benefits">
+        <li>✅ Schnelle Online-Bearbeitung</li>
+        <li>✅ Transparente Konditionen</li>
+        <li>✅ Sicher & geprüft (BaFin)</li>
+        <li>✅ 24/7 Kundensupport</li>
+      </ul>
+      <div class="auth-brand__stat">
+        <div class="auth-brand__stat-num">50.000+</div>
+        <div class="auth-brand__stat-label">zufriedene Kunden vertrauen uns</div>
+      </div>
+    </div>
+
+    <!-- Colonne droite : formulaire -->
+    <div class="auth-form-wrap animate-fadeInRight">
+      <div class="auth-form-card">
+
+        <!-- Onglets Login / Register -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin"    data-target="loginForm">Anmelden</button>
+          <button class="auth-tab"        id="tabRegister" data-target="registerForm">Konto erstellen</button>
+        </div>
+
+        <!-- Formulaire Login -->
+        <form id="loginForm" novalidate>
+          <h2 class="auth-form__title">Willkommen zurück</h2>
+          <p class="auth-form__subtitle">Melden Sie sich mit Ihrer E-Mail an.</p>
+
+          <div id="loginAlert"></div>
+
+          <div class="form-group">
+            <label class="form-label">E-Mail-Adresse</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="max@beispiel.de" autocomplete="email" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="display:flex;justify-content:space-between">
+              Passwort
+              <a href="#" class="auth-forgot">Vergessen?</a>
+            </label>
+            <div class="input-password-wrap">
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="input-password-toggle" data-target="loginPassword">👁</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg auth-submit" id="loginSubmit">
+            Anmelden
+          </button>
+          <p class="auth-switch">
+            Noch kein Konto?
+            <button type="button" class="auth-switch__btn" data-tab="tabRegister">Jetzt registrieren</button>
+          </p>
+        </form>
+
+        <!-- Formulaire Register -->
+        <form id="registerForm" style="display:none" novalidate>
+          <h2 class="auth-form__title">Konto erstellen</h2>
+          <p class="auth-form__subtitle">Kostenlos registrieren und sofort beantragen.</p>
+
+          <div id="registerAlert"></div>
+
+          <div class="grid-2" style="gap:1rem">
+            <div class="form-group">
+              <label class="form-label">Vorname <span class="required">*</span></label>
+              <input type="text" id="regFirstName" class="form-control" placeholder="Max" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nachname <span class="required">*</span></label>
+              <input type="text" id="regLastName" class="form-control" placeholder="Mustermann" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-Mail-Adresse <span class="required">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="max@beispiel.de" autocomplete="email" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefonnummer</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="+49 30 12345678">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passwort <span class="required">*</span></label>
+            <div class="input-password-wrap">
+              <input type="password" id="regPassword" class="form-control" placeholder="Min. 8 Zeichen" autocomplete="new-password" required>
+              <button type="button" class="input-password-toggle" data-target="regPassword">👁</button>
+            </div>
+            <div class="password-strength" id="passwordStrength">
+              <div class="password-strength__bar"><div id="strengthBar"></div></div>
+              <span id="strengthLabel"></span>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passwort bestätigen <span class="required">*</span></label>
+            <div class="input-password-wrap">
+              <input type="password" id="regPasswordConfirm" class="form-control" placeholder="Passwort wiederholen" autocomplete="new-password" required>
+              <button type="button" class="input-password-toggle" data-target="regPasswordConfirm">👁</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="contact-checkbox">
+              <input type="checkbox" id="regTerms" required>
+              <span>Ich akzeptiere die <a href="#">AGB</a> und <a href="#">Datenschutzerklärung</a>.</span>
+            </label>
+            <span class="form-error" id="regTermsError"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg auth-submit" id="registerSubmit">
+            Konto erstellen
+          </button>
+          <p class="auth-switch">
+            Bereits ein Konto?
+            <button type="button" class="auth-switch__btn" data-tab="tabLogin">Jetzt anmelden</button>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script defer src="js/main.js"></script>
+  <script defer src="js/auth.js"></script>
+</body>
+</html>

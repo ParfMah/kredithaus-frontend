@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="css/variables.css" as="style">
+  <link rel="preload" href="css/main.css" as="style">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KreditHaus – Ihr zuverlässiger Finanzpartner. Schnelle und transparente Kredite in Deutschland. Privatkredit, Immobilienkredit, Autokredit ab 3,5% p.a.">
+  <meta property="og:title"  content="KreditHaus – Faire Kredite für Ihre Zukunft">
+  <meta property="og:type"   content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color"   content="#0A1628">
+  <title>KreditHaus – Ihr zuverlässiger Finanzpartner</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile-overrides.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text y='22' x='6' font-size='18' fill='%23C9A84C'>K</text></svg>">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+<div id="pageLoader" class="page-loader">
+  <div style="text-align:center">
+    <div style="font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C;margin-bottom:1rem;">Kredit<span style="color:#fff">Haus</span></div>
+    <div class="loader"></div>
+  </div>
+</div>
+
+<nav id="navbar" class="navbar navbar--transparent" data-transparent="true" role="navigation" aria-label="Hauptnavigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">K</div>Kredit<span>Haus</span>
+    </a>
+    <ul class="navbar__menu" id="navMenu">
+      <li><a href="index.html"      class="navbar__link">Startseite</a></li>
+      <li><a href="services.html"   class="navbar__link">Kredite</a></li>
+      <li><a href="simulation.html" class="navbar__link">Rechner</a></li>
+      <li><a href="about.html"      class="navbar__link">Über uns</a></li>
+      <li><a href="contact.html"    class="navbar__link">Kontakt</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <a href="auth.html"        class="navbar__link" data-auth="guest">Anmelden</a>
+      <a href="application.html" class="navbar__cta"  data-auth="guest">Jetzt beantragen</a>
+      <a href="dashboard.html"   class="navbar__link" data-auth="logged"><span data-user-name="first"></span></a>
+      <a href="admin.html"       class="navbar__link" data-auth="admin">Admin</a>
+      <button class="btn btn--secondary btn--sm" data-action="logout" data-auth="logged">Abmelden</button>
+    </div>
+    <button class="navbar__burger" id="navBurger" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg-anim"></div>
+    <div class="hero__particles" id="heroParticles" aria-hidden="true"></div>
+    <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__left">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Geprüft &amp; zugelassen von der BaFin
+        </div>
+        <h1 class="hero__title">
+          Ihr Kredit.<br>
+          <span class="shimmer-text">Ihr Tempo.</span><br>
+          Ihre Freiheit.
+        </h1>
+        <p class="hero__subtitle">
+          Schnelle Kreditentscheidungen, transparente Konditionen und faire Zinsen — für jeden Lebensabschnitt in Deutschland.
+        </p>
+        <div class="hero__actions">
+          <a href="application.html" class="btn btn--primary btn--lg pulse-gold">
+            Kredit beantragen <span aria-hidden="true">→</span>
+          </a>
+          <a href="simulation.html" class="btn btn--ghost btn--lg">Zinsen berechnen</a>
+        </div>
+        <div class="hero__trust">
+          <div class="hero__trust-item">
+            <strong>50.000+</strong><span>zufriedene Kunden</span>
+          </div>
+          <div class="hero__trust-sep" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <strong>ab 3,5%</strong><span>eff. Jahreszins</span>
+          </div>
+          <div class="hero__trust-sep" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <strong>24h</strong><span>Entscheidung</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="hero__card float-element">
+          <div class="hero__card-header">
+            <span>Schnellrechner</span>
+            <span class="hero__card-live" aria-hidden="true">● Live</span>
+          </div>
+          <div class="hero__card-body">
+            <div class="hero__calc-row">
+              <label for="heroAmountSlider">Kreditsumme</label>
+              <span id="heroAmount">10.000 €</span>
+            </div>
+            <input type="range" id="heroAmountSlider" min="1000" max="100000" step="500" value="10000" class="hero__slider">
+            <div class="hero__calc-row">
+              <label for="heroDurationSlider">Laufzeit</label>
+              <span id="heroDuration">36 Monate</span>
+            </div>
+            <input type="range" id="heroDurationSlider" min="6" max="120" step="6" value="36" class="hero__slider">
+            <div class="hero__calc-result">
+              <div class="hero__calc-monthly">
+                <span>Monatliche Rate</span>
+                <strong id="heroMonthly">308 €</strong>
+              </div>
+              <div class="hero__calc-rate">
+                <span>Zinssatz ab</span>
+                <strong>6,9% p.a.</strong>
+              </div>
+            </div>
+            <a href="simulation.html" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:1rem;">
+              Vollständig berechnen
+            </a>
+          </div>
+        </div>
+        <div class="hero__float-badge hero__float-badge--1 float-element--slow" aria-hidden="true">✅ Sofortentscheidung</div>
+        <div class="hero__float-badge hero__float-badge--2 float-element" aria-hidden="true">🔒 100% sicher</div>
+      </div>
+    </div>
+    <a href="#trust-bar" class="hero__scroll-indicator" aria-label="Nach unten scrollen"></a>
+  </section>
+
+  <!-- ═══ BARRE CONFIANCE ══════════════════════════════════════════════════════ -->
+  <section class="trust-bar" id="trust-bar" aria-label="Zertifizierungen">
+    <div class="container">
+      <p class="trust-bar__label">Ausgezeichnet &amp; zertifiziert</p>
+      <div class="trust-bar__logos">
+        <div class="trust-bar__item">🏦 BaFin lizenziert</div>
+        <div class="trust-bar__item">⭐ TÜV Zertifiziert</div>
+        <div class="trust-bar__item">🛡 SSL Gesichert</div>
+        <div class="trust-bar__item">🏆 Testsieger 2024</div>
+        <div class="trust-bar__item">💎 Focus Money Award</div>
+        <div class="trust-bar__item">🌟 4,9/5 Kundenbewertung</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES PREVIEW ═══════════════════════════════════════════════════ -->
+  <section class="services-preview section-padding" id="services-preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">💼 Unsere Kreditlösungen</div>
+        <h2 class="section-title">Der passende Kredit<br><span>für jeden Bedarf</span></h2>
+        <p class="section-subtitle">Von Privatkredit bis Hypothek — wir bieten maßgeschneiderte Finanzlösungen für Ihre individuellen Ziele.</p>
+      </div>
+      <div class="services-grid stagger-children">
+        <a href="services.html#personal"    class="service-card reveal">
+          <div class="service-card__icon">👤</div><h3>Privatkredit</h3>
+          <p>Flexibel für jeden Zweck — Urlaub, Renovierung, Hochzeit oder unerwartete Ausgaben.</p>
+          <div class="service-card__rate">ab <strong>6,9%</strong> p.a.</div>
+          <div class="service-card__arrow">→</div>
+        </a>
+        <a href="services.html#real-estate" class="service-card reveal delay-100">
+          <div class="service-card__icon">🏠</div><h3>Immobilienkredit</h3>
+          <p>Finanzieren Sie Ihren Traumkauf mit günstigen Konditionen und langen Laufzeiten.</p>
+          <div class="service-card__rate">ab <strong>3,8%</strong> p.a.</div>
+          <div class="service-card__arrow">→</div>
+        </a>
+        <a href="services.html#auto"        class="service-card reveal delay-200">
+          <div class="service-card__icon">🚗</div><h3>Autokredit</h3>
+          <p>Ihr Wunschauto heute — mit flexiblen Raten und schneller Bearbeitung.</p>
+          <div class="service-card__rate">ab <strong>4,9%</strong> p.a.</div>
+          <div class="service-card__arrow">→</div>
+        </a>
+        <a href="services.html#mortgage"    class="service-card reveal delay-300">
+          <div class="service-card__icon">🏗</div><h3>Hypothekenkredit</h3>
+          <p>Langfristige Immobilienfinanzierung mit stabilen Zinsen und Sicherheit.</p>
+          <div class="service-card__rate">ab <strong>3,5%</strong> p.a.</div>
+          <div class="service-card__arrow">→</div>
+        </a>
+        <a href="services.html#debt"        class="service-card reveal delay-400">
+          <div class="service-card__icon">🔄</div><h3>Kreditumschuldung</h3>
+          <p>Bestehende Kredite zusammenfassen und bares Geld sparen.</p>
+          <div class="service-card__rate">ab <strong>5,9%</strong> p.a.</div>
+          <div class="service-card__arrow">→</div>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:3rem;" class="reveal">
+        <a href="services.html" class="btn btn--dark btn--lg">Alle Kreditoptionen entdecken →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATISTIQUES ═══════════════════════════════════════════════════════ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number"><span data-count="50000" data-suffix="+">0</span></div>
+          <div class="stat-label">Zufriedene Kunden</div>
+        </div>
+        <div class="stat-item reveal delay-100">
+          <div class="stat-number"><span data-count="500" data-suffix=" Mio. €">0</span></div>
+          <div class="stat-label">Vergebene Kredite</div>
+        </div>
+        <div class="stat-item reveal delay-200">
+          <div class="stat-number"><span data-count="98" data-suffix="%">0</span></div>
+          <div class="stat-label">Kundenzufriedenheit</div>
+        </div>
+        <div class="stat-item reveal delay-300">
+          <div class="stat-number"><span data-count="24" data-suffix="h">0</span></div>
+          <div class="stat-label">Bearbeitungszeit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROCESSUS ══════════════════════════════════════════════════════════ -->
+  <section class="process-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">⚡ Einfach &amp; schnell</div>
+        <h2 class="section-title">In <span>3 Schritten</span> zum Kredit</h2>
+        <p class="section-subtitle">Kein Papierkram, keine langen Wartezeiten. Ihr Kredit — vollständig online.</p>
+      </div>
+      <div class="process-steps stagger-children">
+        <div class="process-step">
+          <div class="process-step__num" aria-hidden="true">01</div>
+          <div class="process-step__icon" aria-hidden="true">📝</div>
+          <h3>Antrag stellen</h3>
+          <p>Füllen Sie unser Online-Formular in weniger als 10 Minuten aus — ohne Dokumente vorab.</p>
+        </div>
+        <div class="process-step__connector" aria-hidden="true"></div>
+        <div class="process-step">
+          <div class="process-step__num" aria-hidden="true">02</div>
+          <div class="process-step__icon" aria-hidden="true">✅</div>
+          <h3>Sofortentscheidung</h3>
+          <p>Erhalten Sie innerhalb von 24 Stunden eine klare Antwort direkt per E-Mail und im Dashboard.</p>
+        </div>
+        <div class="process-step__connector" aria-hidden="true"></div>
+        <div class="process-step">
+          <div class="process-step__num" aria-hidden="true">03</div>
+          <div class="process-step__icon" aria-hidden="true">💰</div>
+          <h3>Auszahlung</h3>
+          <p>Nach Genehmigung wird der Betrag direkt auf Ihr Konto überwiesen — schnell und sicher.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem;" class="reveal">
+        <a href="application.html" class="btn btn--primary btn--lg">Jetzt Kredit beantragen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ AVANTAGES ══════════════════════════════════════════════════════════ -->
+  <section class="section-padding" style="background:var(--color-white)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">🎯 Warum KreditHaus?</div>
+        <h2 class="section-title">Mehr als nur ein <span>Kredit</span></h2>
+        <p class="section-subtitle">Wir verbinden Technologie und persönlichen Service für das beste Kreditierlebnis in Deutschland.</p>
+      </div>
+      <div class="grid-3 stagger-children">
+        <div class="card reveal">
+          <div class="card__icon">⚡</div>
+          <h3 class="card__title">Blitzschnelle Bearbeitung</h3>
+          <p class="card__text">Keine wochenlangen Wartezeiten. Unser System bearbeitet Ihren Antrag innerhalb von 24 Stunden — auch am Wochenende.</p>
+        </div>
+        <div class="card reveal delay-100">
+          <div class="card__icon">🔍</div>
+          <h3 class="card__title">Vollständige Transparenz</h3>
+          <p class="card__text">Keine versteckten Gebühren, keine Überraschungen. Sie sehen alle Kosten vor Vertragsabschluss — klar und verständlich.</p>
+        </div>
+        <div class="card reveal delay-200">
+          <div class="card__icon">🛡</div>
+          <h3 class="card__title">Maximale Sicherheit</h3>
+          <p class="card__text">256-Bit SSL-Verschlüsselung, BaFin-Lizenz und DSGVO-konformer Datenschutz schützen Ihre Daten zu jedem Zeitpunkt.</p>
+        </div>
+        <div class="card reveal delay-300">
+          <div class="card__icon">🎨</div>
+          <h3 class="card__title">Individuelle Lösungen</h3>
+          <p class="card__text">Fünf Kreditprodukte, unzählige Kombinationen. Wir finden die Lösung, die exakt zu Ihrer Situation passt.</p>
+        </div>
+        <div class="card reveal delay-400">
+          <div class="card__icon">💬</div>
+          <h3 class="card__title">Persönliche Beratung</h3>
+          <p class="card__text">Unser Expertenteam steht Ihnen Mo–Fr von 9–18 Uhr telefonisch und per E-Mail zur Verfügung.</p>
+        </div>
+        <div class="card reveal delay-500">
+          <div class="card__icon">📱</div>
+          <h3 class="card__title">Vollständig digital</h3>
+          <p class="card__text">Von der Antragstellung bis zur Auszahlung — alles online. Verfolgen Sie Ihren Antrag jederzeit im Dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TÉMOIGNAGES ══════════════════════════════════════════════════════════ -->
+  <section class="testimonials-section section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">💬 Kundenstimmen</div>
+        <h2 class="section-title">Was unsere Kunden <span>sagen</span></h2>
+        <p class="section-subtitle">Über 50.000 Menschen vertrauen KreditHaus — lesen Sie ihre Erfahrungen.</p>
+      </div>
+      <div class="testimonials-grid stagger-children">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">„Der Prozess war unglaublich einfach. Ich hatte mein Geld innerhalb von 2 Tagen auf meinem Konto. Absolut empfehlenswert!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">MK</div>
+            <div><strong>Markus Kühn</strong><span>München · Privatkredit 15.000 €</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal delay-200">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">„Dank KreditHaus konnte ich meine bestehenden Kredite zusammenfassen und spare jetzt über 200 € pro Monat. Danke!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">SF</div>
+            <div><strong>Sarah Fischer</strong><span>Berlin · Kreditumschuldung</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal delay-400">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">„Professionell, schnell und fair. Die Konditionen waren die besten, die ich finden konnte. Sehr zufrieden mit dem Service."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">TW</div>
+            <div><strong>Thomas Weber</strong><span>Hamburg · Autokredit 22.000 €</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+        <div style="display:inline-flex;align-items:center;gap:1rem;background:var(--color-off-white);padding:1rem 2rem;border-radius:9999px;border:1px solid var(--color-light-gray);">
+          <span style="font-size:1.5rem;color:var(--color-accent)">★★★★★</span>
+          <span style="font-weight:700;color:var(--color-primary)">4,9/5</span>
+          <span style="color:var(--color-mid-gray);font-size:.875rem;">basierend auf 4.832 Bewertungen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ════════════════════════════════════════════════════════════════ -->
+  <section class="section-padding" style="background:var(--color-off-white)">
+    <div class="container container--narrow">
+      <div class="section-header reveal">
+        <div class="section-badge">❓ Häufige Fragen</div>
+        <h2 class="section-title">Alles, was Sie <span>wissen möchten</span></h2>
+      </div>
+      <div class="faq-list reveal" id="homeFaqList"></div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ════════════════════════════════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-box__content">
+          <h2>Bereit für Ihren Kredit?</h2>
+          <p>Stellen Sie jetzt Ihren kostenlosen Antrag — ohne Schufa-Eintrag bei der Anfrage.</p>
+        </div>
+        <div class="cta-box__actions">
+          <a href="application.html" class="btn btn--primary btn--lg">Kredit beantragen</a>
+          <a href="contact.html"     class="btn btn--ghost btn--lg">Fragen? Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <div class="footer__logo-icon">K</div>
+          Kredit<span style="color:var(--color-accent)">Haus</span>
+        </div>
+        <p class="footer__desc">Ihr zuverlässiger Finanzpartner in Deutschland. Schnelle, transparente und faire Kredite für Ihre Lebensziele.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="footer__social-link" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Kreditarten</h3>
+        <ul class="footer__links">
+          <li><a href="services.html#personal"    class="footer__link">Privatkredit</a></li>
+          <li><a href="services.html#real-estate" class="footer__link">Immobilienkredit</a></li>
+          <li><a href="services.html#auto"        class="footer__link">Autokredit</a></li>
+          <li><a href="services.html#mortgage"    class="footer__link">Hypothekenkredit</a></li>
+          <li><a href="services.html#debt"        class="footer__link">Kreditumschuldung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Unternehmen</h3>
+        <ul class="footer__links">
+          <li><a href="about.html"   class="footer__link">Über uns</a></li>
+          <li><a href="contact.html" class="footer__link">Kontakt</a></li>
+          <li><a href="#"            class="footer__link">Karriere</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Rechtliches</h3>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Datenschutz</a></li>
+          <li><a href="#" class="footer__link">Impressum</a></li>
+          <li><a href="#" class="footer__link">AGB</a></li>
+          <li><a href="#" class="footer__link">Cookie-Richtlinien</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright" id="footerCopyright">© 2024 KreditHaus GmbH. Alle Rechte vorbehalten.</p>
+      <p class="footer__legal">Lizenziert durch die BaFin · Repräsentatives Beispiel: eff. Jahreszins ab 3,5% p.a.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/main.js"></script>
+<script defer src="js/home.js"></script>
+</body>
+</html>
